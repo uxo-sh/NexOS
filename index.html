@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexOS — The Browser-Native Desktop Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="theme-dark">
+    <div id="boot-screen">
+        <div class="boot-content">
+            <div class="boot-logo"></div>
+            <div class="boot-loader">
+                <div class="boot-progress"></div>
+            </div>
+            <div class="boot-text">Initializing NexOS...</div>
+        </div>
+    </div>
+
+    <div id="desktop">
+        <canvas id="desktop-bg"></canvas>
+        <div id="icons-grid"></div>
+        <div id="windows-container"></div>
+    </div>
+
+    <div id="taskbar">
+        <button id="start-button" title="Start Menu">
+            <div class="logo-icon"></div>
+        </button>
+        
+        <div id="taskbar-apps"></div>
+        
+        <div id="system-tray">
+            <div id="tray-notifications"></div>
+            <div id="tray-clock">
+                <span id="clock-time">00:00</span>
+                <span id="clock-date">01/01/2026</span>
+            </div>
+            <button id="tray-assist" title="NexAssist">
+                <span class="assist-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <div id="start-menu" class="hidden">
+        <div class="start-header">
+            <div class="user-profile">
+                <div class="user-avatar"></div>
+                <span class="user-name">NexUser</span>
+            </div>
+        </div>
+        <div class="start-apps-grid">
+            <!-- Apps will be injected here -->
+        </div>
+        <div class="start-footer">
+            <button id="settings-button">Settings</button>
+            <button id="power-button">Restart</button>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="js/core/System.js"></script>
+    <script src="js/core/WindowManager.js"></script>
+    <script src="js/core/VFS.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/apps/NexPad.js"></script>
+    <script src="js/apps/NexCalc.js"></script>
+    <script src="js/apps/NexFiles.js"></script>
+    <script src="js/apps/NexSnake.js"></script>
+    <script src="js/apps/NexMaze.js"></script>
+    <script src="js/apps/NexTheme.js"></script>
+    
+    <!-- Assistant Script -->
+    <script src="js/assistant/NexAssist.js"></script>
+    
+    <!-- Main Entry Point -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            window.nexOS = new System();
+            window.nexOS.init();
+        });
+    </script>
+</body>
+</html>
